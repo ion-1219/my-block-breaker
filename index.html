@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#050510">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="ネオン・サイバー風の全50ステージ・ブロック崩しWebアプリ（縦画面最適化・オフライン対応）">
+  <title>NEON BREAKER // 50</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== TITLE SCREEN ==================== -->
+    <section id="screen-title" class="screen active" aria-label="タイトル画面">
+      <div class="cyber-bg-grid" aria-hidden="true"></div>
+      <div class="title-content">
+        <div class="title-badge">CYBER ARCADE // PWA EDITION</div>
+        <h1 class="neon-logo">
+          <span class="logo-cyan">NEON</span>
+          <span class="logo-magenta">BREAKER</span>
+        </h1>
+        <p class="logo-sub">50 PROCEDURAL STAGES</p>
+
+        <div class="stats-panel">
+          <div class="stat-item">
+            <span class="stat-label">HIGH SCORE</span>
+            <span id="title-highscore" class="stat-value tabular">0</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-label">UNLOCKED</span>
+            <span id="title-unlocked" class="stat-value tabular">1 / 50</span>
+          </div>
+        </div>
+
+        <div class="title-actions">
+          <button id="btn-play" class="btn btn-primary" type="button">
+            <span id="btn-play-label">PLAY STAGE 1</span>
+          </button>
+          <button id="btn-to-select" class="btn btn-secondary" type="button">
+            STAGE SELECT
+          </button>
+          <button id="btn-title-se" class="btn btn-ghost" type="button">
+            <span id="btn-title-se-label">SOUND SE: ON</span>
+          </button>
+        </div>
+
+        <div class="legend-card">
+          <div class="legend-title">POWER-UPS</div>
+          <div class="legend-grid">
+            <div class="legend-chip"><span class="chip-badge chip-m">M</span><span>3xマルチボール</span></div>
+            <div class="legend-chip"><span class="chip-badge chip-w">W</span><span>ワイド (10s)</span></div>
+            <div class="legend-chip"><span class="chip-badge chip-p">P</span><span>貫通弾 (8s)</span></div>
+            <div class="legend-chip"><span class="chip-badge chip-l">L</span><span>レーザー (8s)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE SELECT SCREEN ==================== -->
+    <section id="screen-select" class="screen" aria-label="ステージ選択画面">
+      <div class="cyber-bg-grid" aria-hidden="true"></div>
+      <header class="select-header">
+        <button id="btn-select-back" class="icon-btn" type="button" aria-label="タイトルへ戻る">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="select-title-wrap">
+          <h2 class="select-title">STAGE SELECT</h2>
+          <span id="select-progress-label" class="select-sub">UNLOCKED 1 / 50</span>
+        </div>
+        <div class="select-score-pill">
+          <span class="pill-label">BEST</span>
+          <span id="select-highscore" class="pill-val tabular">0</span>
+        </div>
+      </header>
+
+      <div class="tier-legend">
+        <span class="tier-tag tier-early">1-10 序盤</span>
+        <span class="tier-tag tier-mid">11-35 中盤</span>
+        <span class="tier-tag tier-late">36-50 終盤</span>
+      </div>
+
+      <div class="stage-scroll-area" id="stage-scroll-area">
+        <div id="stage-grid" class="stage-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="screen" aria-label="ゲームプレイ画面">
+      <header id="hud" class="hud">
+        <div class="hud-left">
+          <div class="hud-stage" id="hud-stage">STAGE 1/50</div>
+          <div class="hud-pattern" id="hud-pattern">GRID MATRIX</div>
+        </div>
+
+        <div class="hud-center">
+          <div class="hud-score-label">SCORE</div>
+          <div class="hud-score-row">
+            <span id="hud-score" class="hud-score tabular">0</span>
+            <span id="hud-combo" class="hud-combo hidden">x2</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-lives" id="hud-lives" aria-label="残機">
+            <span class="life-pip active"></span>
+            <span class="life-pip active"></span>
+            <span class="life-pip active"></span>
+          </div>
+          <button id="btn-hud-se" class="icon-btn icon-btn-sm" type="button" aria-label="SE切替" title="SE ON/OFF"></button>
+          <button id="btn-hud-pause" class="icon-btn icon-btn-sm" type="button" aria-label="一時停止" title="一時停止">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="play-area" class="play-area">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Pause Overlay -->
+        <div id="overlay-pause" class="overlay hidden" role="dialog" aria-modal="true" aria-label="一時停止">
+          <div class="modal-card">
+            <h2 class="modal-title neon-cyan">PAUSED</h2>
+            <p id="pause-stage-info" class="modal-sub">STAGE 1 / 50</p>
+            <div class="modal-actions">
+              <button id="btn-resume" class="btn btn-primary" type="button">RESUME</button>
+              <button id="btn-pause-retry" class="btn btn-secondary" type="button">RETRY STAGE</button>
+              <button id="btn-pause-se" class="btn btn-ghost" type="button">SOUND SE: ON</button>
+              <button id="btn-pause-select" class="btn btn-ghost" type="button">STAGE SELECT</button>
+              <button id="btn-pause-title" class="btn btn-ghost" type="button">TITLE</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage Clear Overlay -->
+        <div id="overlay-clear" class="overlay hidden" role="dialog" aria-modal="true" aria-label="ステージクリア">
+          <div class="modal-card modal-clear">
+            <div class="modal-badge">MISSION ACCOMPLISHED</div>
+            <h2 id="clear-title" class="modal-title neon-lime">STAGE CLEAR!</h2>
+            <p id="clear-sub" class="modal-sub">LIVES RESTORED TO 3</p>
+            <div class="modal-stats">
+              <div class="m-stat">
+                <span>SCORE</span>
+                <strong id="clear-score" class="tabular">0</strong>
+              </div>
+              <div class="m-stat">
+                <span>HIGH SCORE</span>
+                <strong id="clear-highscore" class="tabular">0</strong>
+              </div>
+            </div>
+            <div class="modal-actions">
+              <button id="btn-next-stage" class="btn btn-primary" type="button">NEXT STAGE</button>
+              <button id="btn-clear-select" class="btn btn-secondary" type="button">STAGE SELECT</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div id="overlay-gameover" class="overlay hidden" role="dialog" aria-modal="true" aria-label="ゲームオーバー">
+          <div class="modal-card modal-gameover">
+            <div class="modal-badge badge-danger">SIGNAL LOST</div>
+            <h2 class="modal-title neon-magenta">GAME OVER</h2>
+            <p id="gameover-sub" class="modal-sub">STAGE 1 / 50</p>
+            <div class="modal-stats">
+              <div class="m-stat">
+                <span>SCORE</span>
+                <strong id="gameover-score" class="tabular">0</strong>
+              </div>
+              <div class="m-stat">
+                <span>HIGH SCORE</span>
+                <strong id="gameover-highscore" class="tabular">0</strong>
+              </div>
+            </div>
+            <div class="modal-actions">
+              <button id="btn-gameover-retry" class="btn btn-primary" type="button">RETRY STAGE</button>
+              <button id="btn-gameover-select" class="btn btn-secondary" type="button">STAGE SELECT</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

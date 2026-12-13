@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#0d1229"/>
+      <stop offset="100%" stop-color="#050510"/>
+    </radialGradient>
+    <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowMagenta" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowYellow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="trail" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff00ea" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ffe600" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="92" fill="url(#bg)"/>
+  <g stroke="#00f3ff" stroke-opacity="0.09" stroke-width="1.5">
+    <path d="M64 0V512M128 0V512M192 0V512M256 0V512M320 0V512M384 0V512M448 0V512"/>
+    <path d="M0 64H512M0 128H512M0 192H512M0 256H512M0 320H512M0 384H512M0 448H512"/>
+  </g>
+  <rect x="22" y="22" width="468" height="468" rx="76" fill="none" stroke="#00f3ff" stroke-width="6" filter="url(#glowCyan)"/>
+  <g stroke-width="5">
+    <rect x="86" y="108" width="96" height="40" rx="8" fill="#00f3ff" fill-opacity="0.22" stroke="#00f3ff" filter="url(#glowCyan)"/>
+    <rect x="208" y="108" width="96" height="40" rx="8" fill="#ff00ea" fill-opacity="0.22" stroke="#ff00ea" filter="url(#glowMagenta)"/>
+    <rect x="330" y="108" width="96" height="40" rx="8" fill="#00f3ff" fill-opacity="0.22" stroke="#00f3ff" filter="url(#glowCyan)"/>
+    <rect x="86" y="166" width="96" height="40" rx="8" fill="#39ff14" fill-opacity="0.22" stroke="#39ff14" filter="url(#glowCyan)"/>
+    <rect x="208" y="166" width="96" height="40" rx="8" fill="#ffe600" fill-opacity="0.22" stroke="#ffe600" filter="url(#glowYellow)"/>
+    <rect x="330" y="166" width="96" height="40" rx="8" fill="#ff00ea" fill-opacity="0.22" stroke="#ff00ea" filter="url(#glowMagenta)"/>
+  </g>
+  <line x1="180" y1="376" x2="286" y2="278" stroke="url(#trail)" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="286" cy="278" r="22" fill="#ffe600" filter="url(#glowYellow)"/>
+  <circle cx="286" cy="278" r="11" fill="#ffffff"/>
+  <rect x="136" y="394" width="240" height="32" rx="16" fill="#00f3ff" fill-opacity="0.25" stroke="#00f3ff" stroke-width="6" filter="url(#glowCyan)"/>
+</svg>
